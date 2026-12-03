@@ -144,7 +144,7 @@ tbody th{color:var(--mut);font-weight:500;white-space:nowrap}
     <label class="f"><span><span data-i="budget">Budget max :</span> <b id="bl"></b></span><input id="bg" type="range" min="0" max="60000" step="1000" value="60000"></label>
     <label class="f"><span data-i="sort">Trier par</span><select id="so"><option value="n" data-i="sN">Nom</option><option value="a" data-i="sA">Frais croissants</option><option value="d" data-i="sD">Frais décroissants</option></select></label>
   </div>
-  <div class="count" id="ct" aria-live="polite"></div><p class="meta" id="levelNote" style="margin:0 0 14px"></p>
+  <div class="count" id="ct" aria-live="polite"></div><p class="meta" id="profileMatchNote" hidden></p><p class="meta" id="levelNote" style="margin:0 0 14px"></p>
   <div class="grid" id="gr"></div>
 </div>
 
@@ -361,6 +361,9 @@ es:{title:"StudyBridge – Universidades y países, en un solo lugar",globeCapti
 Object.assign(S.fr,{journeyKicker:"TON PARCOURS D'ÉTUDES",journeyTitle:"De la première idée à la candidature",journeyIntro:"Suis ces étapes pour transformer ton projet d'études en plan d'action concret.",journeyCountry:"Explorer les pays et les visas étudiants",journeyCountryD:"Compare les destinations, les visas et le coût de la vie.",journeyUni:"Trouver des universités",journeyUniD:"Recherche des établissements par pays, domaine et budget.",journeyProgramme:"Choisir un programme",journeyProgrammeD:"Compare les diplômes, les domaines et les conditions d'admission.",journeyFunding:"Trouver des bourses",journeyFundingD:"Découvre les financements et vérifie les critères d'éligibilité.",journeyTrack:"Préparer et suivre les candidatures",journeyTrackD:"Enregistre les dates limites, les prochaines actions et ta progression.",journeyOpen:"Découvrir →"});
 Object.assign(S.en,{journeyKicker:"YOUR STUDY JOURNEY",journeyTitle:"From first idea to application",journeyIntro:"Follow these steps to turn your study plans into a clear action plan.",journeyCountry:"Explore countries & student visas",journeyCountryD:"Compare destinations, visa routes and living costs.",journeyUni:"Find universities",journeyUniD:"Search institutions by country, field and budget.",journeyProgramme:"Choose a programme",journeyProgrammeD:"Compare degree levels, subjects and entry details.",journeyFunding:"Find scholarships",journeyFundingD:"Explore funding opportunities and eligibility.",journeyTrack:"Prepare & track applications",journeyTrackD:"Save deadlines, next actions and application progress.",journeyOpen:"Explore →"});
 Object.assign(S.es,{journeyKicker:"TU RUTA DE ESTUDIOS",journeyTitle:"De la primera idea a la solicitud",journeyIntro:"Sigue estos pasos para convertir tus planes de estudio en un plan de acción claro.",journeyCountry:"Explora países y visados de estudiante",journeyCountryD:"Compara destinos, rutas de visado y coste de vida.",journeyUni:"Encuentra universidades",journeyUniD:"Busca instituciones por país, área y presupuesto.",journeyProgramme:"Elige un programa",journeyProgrammeD:"Compara niveles académicos, materias y requisitos de admisión.",journeyFunding:"Encuentra becas",journeyFundingD:"Explora oportunidades de financiación y requisitos.",journeyTrack:"Prepara y sigue tus solicitudes",journeyTrackD:"Guarda plazos, próximas acciones y el progreso de tus solicitudes.",journeyOpen:"Explorar →"});
+Object.assign(S.en,{profileMatchNote:"University filters are personalised using your saved study profile. You can change any filter at any time."});
+Object.assign(S.fr,{profileMatchNote:"Les filtres universitaires sont personnalisés selon ton profil d'études enregistré. Tu peux modifier chaque filtre à tout moment."});
+Object.assign(S.es,{profileMatchNote:"Los filtros universitarios se personalizan según tu perfil de estudios guardado. Puedes cambiar cualquier filtro cuando quieras."});
 Object.assign(S.fr,{tProgrammes:"Programmes",tScholarships:"Bourses",tProfile:"Mon profil",tTracker:"Suivi des candidatures"});
 Object.assign(S.en,{tProgrammes:"Programmes",tCountryVisa:"Student Visa & Countries",tScholarships:"Scholarships",tProfile:"My profile",tTracker:"Application tracker"});
 Object.assign(S.es,{tHome:"Inicio",tUnis:"Universidades",tCountryVisa:"Visados de estudiante y países",tFav:"Mi selección",tPlan:"Mi expediente",tProgrammes:"Programas",tScholarships:"Becas",tProfile:"Mi perfil",tTracker:"Seguimiento de solicitudes"});
@@ -525,7 +528,32 @@ $("#dc").onclick=e=>{
   else if(b.dataset.pays){$("#dg").close();view("pays");country(b.dataset.pays);scrollTo(0,0)}
   else if("close" in b.dataset)$("#dg").close();
 };
-save();applyLang();
+save();
+function applySavedStudyProfile(){
+ let prefs={};
+ try{prefs=JSON.parse(localStorage.getItem("studybridge.profile.preferences.v1")||"{}")}catch(e){}
+ if(!prefs||typeof prefs!=="object")return;
+ let applied=false;
+ if(prefs.destination&&prefs.destination!=="multiple"&&P[prefs.destination]){st.c=prefs.destination;applied=true}
+ const levelMap={undergraduate:"bachelor",postgraduate:"master"};
+ if(levelMap[prefs.level]){st.lv=levelMap[prefs.level];applied=true}
+ const fieldMap={"Business and management":"Business","Marketing and communications":"Business","Computer science and AI":"Ingénierie","Engineering":"Ingénierie","Health and medicine":"Santé","Law and public policy":"Lettres & SHS","Science and environment":"Sciences","Arts and humanities":"Lettres & SHS","Education":"Lettres & SHS"};
+ if(fieldMap[prefs.field]&&FIELDS.includes(fieldMap[prefs.field])){st.f=fieldMap[prefs.field];applied=true}
+ const languageMap={English:["Anglais","English"],French:["Français","French"],Spanish:["Espagnol","Spanish"]};
+ if(languageMap[prefs.language]){
+  const match=LANGS.find(x=>languageMap[prefs.language].some(y=>x.toLowerCase().includes(y.toLowerCase())));
+  if(match){st.lg=match;applied=true}
+ }
+ if(applied){
+  const note=$("#profileMatchNote");note.hidden=false;note.textContent=t("profileMatchNote");
+ }
+}
+applySavedStudyProfile();
+applyLang();
+if(st.c){sc.value=st.c;c2.value=st.c}
+if(st.lv)$("#lv").value=st.lv;
+if(st.lg)$("#lg").value=st.lg;
+list();
 const requestedView=new URLSearchParams(location.search).get("view");
 if(["home","unis","pays","fav","plan"].includes(requestedView))view(requestedView);
 </script>
