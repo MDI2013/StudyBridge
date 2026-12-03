@@ -3,7 +3,7 @@
 const LANG_KEY="sb-lg";
 const UI={
 fr:{
-"Home":"Accueil","Universities":"Universités","Country guide":"Guide pays","My shortlist":"Ma sélection","My checklist":"Ma liste de contrôle","Scholarships":"Bourses","Programmes":"Programmes","My profile":"Mon profil","Application tracker":"Suivi des candidatures",
+"Home":"Accueil","Universities":"Universités","Student Visa & Countries":"Visas étudiants & pays","Country guide":"Guide pays","My shortlist":"Ma sélection","My checklist":"Ma liste de contrôle","Scholarships":"Bourses","Programmes":"Programmes","My profile":"Mon profil","Application tracker":"Suivi des candidatures",
 "Language":"Langue",
 "European Master in Law, Data and Artificial Intelligence (EMILDAI)":"Master européen en droit, données et intelligence artificielle (EMILDAI)",
 "Joint Master's degree":"Diplôme conjoint de master",
@@ -55,7 +55,7 @@ fr:{
 "StudyBridge is an independent information platform.":"StudyBridge est une plateforme d’information indépendante.","Application tracker":"Suivi des candidatures"
 },
 es:{
-"Home":"Inicio","Universities":"Universidades","Country guide":"Guía de países","My shortlist":"Mi selección","My checklist":"Mi lista de tareas","Scholarships":"Becas","Programmes":"Programas","My profile":"Mi perfil","Application tracker":"Seguimiento de solicitudes",
+"Home":"Inicio","Universities":"Universidades","Student Visa & Countries":"Visados de estudiante y países","Country guide":"Guía de países","My shortlist":"Mi selección","My checklist":"Mi lista de tareas","Scholarships":"Becas","Programmes":"Programas","My profile":"Mi perfil","Application tracker":"Seguimiento de solicitudes",
 "Language":"Idioma",
 "European Master in Law, Data and Artificial Intelligence (EMILDAI)":"Máster Europeo en Derecho, Datos e Inteligencia Artificial (EMILDAI)",
 "Joint Master's degree":"Título conjunto de máster",
@@ -220,7 +220,7 @@ function setupNav(){
   ["Home","index.html","home",page==="index.html"&&!view],
   ["Universities","index.html?view=unis","unis",page==="index.html"&&view==="unis"],
   ["Programmes","programmes.html","programmes",page==="programmes.html"],
-  ["Country guide","index.html?view=pays","pays",page==="index.html"&&view==="pays"],
+  ["Student Visa & Countries","country-guides.html","countries",page==="country-guides.html"],
   ["Scholarships","scholarships.html","scholarships",page==="scholarships.html"],
   ["My shortlist","index.html?view=fav","fav",page==="index.html"&&view==="fav"],
   ["My checklist","index.html?view=plan","plan",page==="index.html"&&view==="plan"],
