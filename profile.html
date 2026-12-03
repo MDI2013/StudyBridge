@@ -47,5 +47,5 @@ function load(){try{const p=JSON.parse(localStorage.getItem(KEY)||"{}");["level"
 $("profileForm").addEventListener("submit",e=>{e.preventDefault();const p={};["level","intake","destination","field","language","funding"].forEach(k=>p[k]=$(k).value);try{localStorage.setItem(KEY,JSON.stringify(p));$("status").textContent="Your study preferences have been saved on this browser.";}catch(e){$("status").textContent="Your browser could not save these preferences. You can still use the discovery pages."}});
 $("reset").addEventListener("click",()=>{try{localStorage.removeItem(KEY)}catch(e){}$("profileForm").reset();$("status").textContent="Saved preferences cleared from this browser."});
 load();
-</script><script src="assets/site.js" defer></script>
+</script><script src="assets/site.js?v=2fb90600" defer></script>
 </body></html>
