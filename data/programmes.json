@@ -1,6 +1,6 @@
 {
   "schema_version": "1.1.0",
-  "last_updated": "2026-11-25",
+  "last_updated": "2026-12-29",
   "data_policy": "Only publish programme facts supported by the programme's own official website or an official government/European Union source. Unknown values remain null or unknown. Programme-cycle status is separate from admissions eligibility and funding.",
   "programmes": [
     {
@@ -606,6 +606,85 @@
       "partner_institution_ids": [
         "sb-013"
       ]
+    },
+    {
+      "id": "sb-prog-mit-management-2027",
+      "title": "15-1 Management",
+      "qualification": "Bachelor of Science (SB) major",
+      "degree_level": "undergraduate",
+      "duration": "Not stated in the reviewed programme source",
+      "ects": null,
+      "study_fields": [
+        "Business and management",
+        "Accounting",
+        "Finance",
+        "Marketing",
+        "Operations management",
+        "Strategy",
+        "Organizational processes"
+      ],
+      "delivery_countries": [
+        "US"
+      ],
+      "partner_institutions": [
+        "MIT"
+      ],
+      "partner_institution_ids": [
+        "sb-013"
+      ],
+      "teaching_language": null,
+      "intake": null,
+      "application_status": "unknown",
+      "application_deadline": null,
+      "application_notes": "This is an undergraduate major within MIT's degree structure. Students should confirm declaration timing and academic planning with MIT Sloan; it is not a standalone first-year admission route.",
+      "tuition_amount": null,
+      "tuition_currency": "USD",
+      "funding_notes": "MIT undergraduate financial aid and cost information should be checked separately; no programme-specific award amount is stated here.",
+      "official_programme_url": "https://mitsloan.mit.edu/programs/undergraduate/15-1-management-major-requirements-updated-fall-2026",
+      "official_admissions_url": "https://mitadmissions.org/",
+      "official_source_url": "https://mitsloan.mit.edu/programs/undergraduate/15-1-management-major-requirements-updated-fall-2026",
+      "last_verified": "2026-12-29",
+      "verification_status": "official_source_checked",
+      "notes": "MIT Sloan's Fall 2026 requirements page confirms the 15-1 Management major and its required subjects, restricted electives and concentration. MIT's undergraduate admission process is university-wide; do not describe this as direct admission to a separate business school."
+    },
+    {
+      "id": "sb-prog-berkeley-spieker-2027",
+      "title": "Spieker Undergraduate Business Program",
+      "qualification": "Bachelor of Science in Business Administration",
+      "degree_level": "undergraduate",
+      "duration": "4 years",
+      "ects": null,
+      "study_fields": [
+        "Business and management",
+        "Finance",
+        "Marketing",
+        "Entrepreneurship",
+        "Business analytics",
+        "Management"
+      ],
+      "delivery_countries": [
+        "US"
+      ],
+      "partner_institutions": [
+        "UC Berkeley"
+      ],
+      "partner_institution_ids": [
+        "sb-015"
+      ],
+      "teaching_language": null,
+      "intake": null,
+      "application_status": "unknown",
+      "application_deadline": null,
+      "application_notes": "The official programme page confirms the four-year undergraduate business programme and degree. Confirm current application route, eligibility and deadlines on the official admissions pages.",
+      "tuition_amount": null,
+      "tuition_currency": "USD",
+      "funding_notes": "Tuition and financial aid are determined through UC Berkeley's official student financial services and admissions information; no programme-specific amount is stated here.",
+      "official_programme_url": "https://haas.berkeley.edu/undergrad/programs/spieker/",
+      "official_admissions_url": "https://haas.berkeley.edu/undergrad/admissions/",
+      "official_source_url": "https://haas.berkeley.edu/undergrad/programs/spieker/",
+      "last_verified": "2026-12-29",
+      "verification_status": "official_source_checked",
+      "notes": "UC Berkeley Haas confirms the four-year Spieker Undergraduate Business Program and BS in Business Administration. Admission route and current application dates should be confirmed directly with the university."
     }
   ]
 }
