@@ -58,14 +58,19 @@ function render(){
   if(keyword&&!([r.title,...(r.study_fields||[]),...(r.partner_institutions||[])].join(" ").toLowerCase().includes(keyword)))return false;
   return true;
  });
- $("#count").textContent=rows.length+" programme(s)";
  let preferences={};try{preferences=JSON.parse(localStorage.getItem("studybridge.profile.preferences.v1")||"{}")}catch(e){}
+ // Preference matches are prioritised, but non-matching programmes remain discoverable.
+ rows.sort((a,b)=>{
+  const fa=window.StudyBridgeMatching.programmeFit(a,preferences),fb=window.StudyBridgeMatching.programmeFit(b,preferences);
+  return (fb.reasons.length*2-fb.checks.length)-(fa.reasons.length*2-fa.checks.length);
+ });
+ $("#count").textContent=rows.length+" programme(s)";
  $("#results").innerHTML=rows.length?rows.map(r=>{
   const fit=window.StudyBridgeMatching.programmeFit(r,preferences);
   const countriesText=(r.delivery_countries||[]).map(c=>countries[c]||c).join(", ");
   const deadline=r.application_deadline||"Not confirmed";
   const partners=(r.partner_institutions||[]).join(" · ")||"Not confirmed";
-  return '<article class="card"><div class="pills"><span class="pill">'+esc(r.degree_level)+'</span><span class="pill '+esc(r.application_status||"unknown")+'">'+esc(statusLabel(r.application_status))+'</span></div><h2>'+esc(r.title)+'</h2><div class="meta">'+esc(r.qualification||"Qualification not confirmed")+' · '+esc(r.duration||"Duration not confirmed")+'</div><p>'+esc((r.study_fields||[]).join(" · "))+'</p><div class="facts"><div class="fact"><b>Confirmed partner countries</b>'+esc(countriesText||"Not confirmed")+'</div><div class="fact"><b>Application deadline</b>'+esc(deadline)+'</div><div class="fact"><b>Tuition</b>'+esc(r.tuition_amount==null?"Not verified":String(r.tuition_amount)+" "+(r.tuition_currency||""))+'</div><div class="fact"><b>Intake</b>'+esc(r.intake||"Not confirmed")+'</div><div class="fact"><b>Teaching language</b>'+esc(r.teaching_language||"Not verified")+'</div></div><div class="meta"><b>Partner institutions:</b> '+esc(partners)+'</div><p class="meta">'+esc(r.funding_notes||"Funding details not confirmed.")+'</p><div class="links"><a href="'+esc(r.official_programme_url)+'" target="_blank" rel="noopener noreferrer">Official programme page ↗</a><a href="'+esc(r.official_admissions_url)+'" target="_blank" rel="noopener noreferrer">Admissions information ↗</a><button type="button" class="secondary" data-track="'+esc(r.id)+'">Add to tracker</button></div><small class="meta">Source checked: '+esc(r.last_verified||"Not confirmed")+'</small></article>';
+  return '<article class="card"><div class="pills"><span class="pill">'+esc(r.degree_level)+'</span><span class="pill '+esc(r.application_status||"unknown")+'">'+esc(statusLabel(r.application_status))+'</span><span class="pill">'+esc(fit.label)+'</span></div><h2>'+esc(r.title)+'</h2><div class="match"><b>Why it appears in your results</b>'+esc(fit.reasons.length?fit.reasons.join(" · "):"Review this programme against your saved preferences.")+'<div class="caution">'+esc(fit.disclaimer)+'</div></div><div class="meta">'+esc(r.qualification||"Qualification not confirmed")+' · '+esc(r.duration||"Duration not confirmed")+'</div><p>'+esc((r.study_fields||[]).join(" · "))+'</p><div class="facts"><div class="fact"><b>Confirmed partner countries</b>'+esc(countriesText||"Not confirmed")+'</div><div class="fact"><b>Application deadline</b>'+esc(deadline)+'</div><div class="fact"><b>Tuition</b>'+esc(r.tuition_amount==null?"Not verified":String(r.tuition_amount)+" "+(r.tuition_currency||""))+'</div><div class="fact"><b>Intake</b>'+esc(r.intake||"Not confirmed")+'</div><div class="fact"><b>Teaching language</b>'+esc(r.teaching_language||"Not verified")+'</div></div><div class="meta"><b>Partner institutions:</b> '+esc(partners)+'</div><p class="meta">'+esc(r.funding_notes||"Funding details not confirmed.")+'</p><div class="links"><a href="'+esc(r.official_programme_url)+'" target="_blank" rel="noopener noreferrer">Official programme page ↗</a><a href="'+esc(r.official_admissions_url)+'" target="_blank" rel="noopener noreferrer">Admissions information ↗</a><button type="button" class="secondary" data-track="'+esc(r.id)+'">Add to tracker</button></div><small class="meta">Source checked: '+esc(r.last_verified||"Not confirmed")+'</small></article>';
  }).join(""):'<div class="empty">No programmes match these filters yet. Try removing a filter or searching another subject.</div>';
 }
 $("#results").addEventListener("click",ev=>{
@@ -94,6 +99,8 @@ async function init(){
    if(prefs.field&&terms[prefs.field])$("#keyword").value=terms[prefs.field];
   }catch(e){}
   render();
+  document.addEventListener("studybridge:profile-updated",()=>render());
+  window.addEventListener("storage",event=>{if(event.key==="studybridge.profile.preferences.v1")render();});
  }catch(error){$("#count").textContent="Database unavailable";$("#results").innerHTML='<div class="empty">We could not load programme records. Please try again later.</div>';}
 }
 $("#apply").addEventListener("click",render);
