@@ -784,7 +784,9 @@
       "partner_institutions": [
         "York University – Schulich School of Business"
       ],
-      "partner_institution_ids": [],
+      "partner_institution_ids": [
+        "sb-037"
+      ],
       "teaching_language": null,
       "intake": "Fall 2027",
       "application_status": "unknown",
@@ -822,7 +824,9 @@
       "partner_institutions": [
         "Toronto Metropolitan University"
       ],
-      "partner_institution_ids": [],
+      "partner_institution_ids": [
+        "sb-038"
+      ],
       "teaching_language": null,
       "intake": null,
       "application_status": "unknown",
@@ -857,7 +861,9 @@
       "partner_institutions": [
         "Toronto Metropolitan University"
       ],
-      "partner_institution_ids": [],
+      "partner_institution_ids": [
+        "sb-038"
+      ],
       "teaching_language": null,
       "intake": null,
       "application_status": "unknown",
@@ -895,7 +901,9 @@
       "partner_institutions": [
         "Wilfrid Laurier University – Lazaridis School of Business and Economics"
       ],
-      "partner_institution_ids": [],
+      "partner_institution_ids": [
+        "sb-039"
+      ],
       "teaching_language": null,
       "intake": "September (Fall)",
       "application_status": "unknown",
@@ -931,7 +939,9 @@
       "partner_institutions": [
         "McMaster University – DeGroote School of Business"
       ],
-      "partner_institution_ids": [],
+      "partner_institution_ids": [
+        "sb-040"
+      ],
       "teaching_language": null,
       "intake": "Fall 2027",
       "application_status": "unknown",
@@ -967,7 +977,9 @@
       "partner_institutions": [
         "Baruch College – Zicklin School of Business"
       ],
-      "partner_institution_ids": [],
+      "partner_institution_ids": [
+        "sb-041"
+      ],
       "teaching_language": null,
       "intake": null,
       "application_status": "unknown",
@@ -1003,7 +1015,9 @@
       "partner_institutions": [
         "Temple University – Fox School of Business"
       ],
-      "partner_institution_ids": [],
+      "partner_institution_ids": [
+        "sb-042"
+      ],
       "teaching_language": null,
       "intake": null,
       "application_status": "unknown",
