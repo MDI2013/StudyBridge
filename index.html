@@ -452,7 +452,18 @@ function tuitionDetailsHtml(u){
 
 const sc=$("#qc"),c2=$("#c2");
 
-function card(u){return `<button class="card" data-id="${u.id}"><h3>${tr(u.n)}</h3><div class="meta">${P[u.c].f} ${tr(u.city)}, ${tr(P[u.c].n)} · ${tr(u.t)}</div>${u.partner?`<div class="tags"><span class="tag">${t("partnerScope")}</span></div>`:`<div class="tags"><span class="tag">${t("profileReview")}</span></div>`}<div class="meta">${t("tc")} : ${teachTxt(u.l)}</div><div class="fee">${feeTxt(u)}</div></button>`}
+function universityProfileFit(u,prefs){
+ const p=prefs||{},reasons=[],checks=[];
+ if(p.destination&&p.destination!=="multiple"){if(u.c===p.destination)reasons.push({fr:"Pays correspondant à ta préférence",en:"Preferred destination match",es:"Coincide con tu destino preferido"});else checks.push({fr:"Autre pays que ta destination préférée",en:"Different from your preferred destination",es:"País distinto de tu destino preferido"});}
+ const fieldMap={"Business and management":["Business","Économie","Management"],"Marketing and communications":["Business","Communication","Marketing"],"Computer science and AI":["Ingénierie","Sciences","Informatique"],"Engineering":["Ingénierie"],"Health and medicine":["Santé"],"Law and public policy":["Lettres & SHS","Droit"],"Science and environment":["Sciences"],"Arts and humanities":["Lettres & SHS"],"Education":["Lettres & SHS","Éducation"]};
+ if(p.field&&p.field!=="Other / undecided"){const terms=fieldMap[p.field]||[];if(terms.some(x=>u.fl.some(y=>y.toLowerCase().includes(x.toLowerCase()))))reasons.push({fr:"Domaine d'études lié à ton intérêt",en:"Study field related to your interest",es:"Área de estudio relacionada con tu interés"});else checks.push({fr:"Domaine à vérifier dans le programme",en:"Study-field fit needs programme-level review",es:"Área de estudio por verificar en el programa"});}
+ const languageMap={English:["anglais","english"],French:["français","french"],Spanish:["espagnol","spanish"]};
+ if(p.language&&p.language!=="Other"){const terms=languageMap[p.language]||[p.language.toLowerCase()];if(terms.some(x=>u.l.toLowerCase().includes(x)))reasons.push({fr:"Langue d'enseignement indiquée correspondante",en:"Listed teaching language matches",es:"Coincide el idioma de enseñanza indicado"});else checks.push({fr:"Langue d'enseignement à confirmer",en:"Teaching language needs confirmation",es:"Idioma de enseñanza por confirmar"});}
+ const levels={undergraduate:"bachelor",postgraduate:"master"};
+ if(levels[p.level]){const verified=LEVEL_DATA[u.id]?.levels||[];if(verified.includes(levels[p.level]))reasons.push({fr:"Niveau d'études présent dans les sources consultées",en:"Study level appears in the reviewed sources",es:"El nivel aparece en las fuentes consultadas"});else checks.push({fr:"Niveau non confirmé dans la fiche université",en:"Study level not confirmed in this university record",es:"Nivel no confirmado en esta ficha universitaria"});}
+ return {reasons,checks};
+}
+function card(u){const p=readUniversityProfile(),fit=universityProfileFit(u,p),has=Object.keys(p).some(k=>p[k]&&p[k]!=="Other"&&p[k]!=="Other / undecided"&&p[k]!=="Flexible");const label=fit.reasons.length?(LG==="fr"?"Correspondance possible":LG==="es"?"Posible coincidencia":"Possible profile fit"):(LG==="fr"?"À vérifier":LG==="es"?"Por revisar":"Needs review");return `<button class="card" data-id="${u.id}"><h3>${tr(u.n)}</h3><div class="meta">${P[u.c].f} ${tr(u.city)}, ${tr(P[u.c].n)} · ${tr(u.t)}</div>${u.partner?`<div class="tags"><span class="tag">${t("partnerScope")}</span></div>`:`<div class="tags"><span class="tag">${t("profileReview")}</span></div>`}${has?`<div class="tags"><span class="tag" style="border:1px solid var(--teal)">${label}</span></div><div class="meta">${fit.reasons.concat(fit.checks).map(x=>x[LG]).join(" · ")}</div>`:""}<div class="meta">${t("tc")} : ${teachTxt(u.l)}</div><div class="fee">${feeTxt(u)}</div></button>`}
 
 function list(){
   const q=st.q.toLowerCase();
@@ -512,6 +523,8 @@ function plan(){
 // events
 $("#pc").onchange=e=>{const c=e.target.closest("[data-ck]");if(!c)return;const i=+c.dataset.ck;c.checked?done.add(i):done.delete(i);try{localStorage.setItem("sb-plan",JSON.stringify([...done]))}catch(x){}plan()};
 $("#ll").onchange=e=>{LG=e.target.value;try{localStorage.setItem("sb-lg",LG)}catch(x){}applyLang()};
+window.addEventListener("studybridge:profile-updated",()=>{applySavedStudyProfile();list()});
+window.addEventListener("storage",e=>{if(e.key==="studybridge.profile.preferences.v1"){applySavedStudyProfile();list()}});
 $("#sf").onsubmit=e=>{e.preventDefault();st.q=$("#q").value.trim();st.c=sc.value;$("#q2").value=st.q;c2.value=st.c;view("unis");list()};
 $("#fields").onclick=e=>{const b=e.target.closest("[data-f]");if(!b)return;st.f=st.f===b.dataset.f?"":b.dataset.f;document.querySelectorAll("#fields .chip").forEach(c=>c.setAttribute("aria-pressed",c.dataset.f===st.f));list()};
 $("#lg").onchange=e=>{st.lg=e.target.value;list()};$("#lv").onchange=e=>{st.lv=e.target.value;list()};
@@ -529,10 +542,12 @@ $("#dc").onclick=e=>{
   else if("close" in b.dataset)$("#dg").close();
 };
 save();
+function readUniversityProfile(){
+ try{const p=JSON.parse(localStorage.getItem("studybridge.profile.preferences.v1")||"{}");return p&&typeof p==="object"?p:{}}catch(e){return {}}
+}
 function applySavedStudyProfile(){
- let prefs={};
- try{prefs=JSON.parse(localStorage.getItem("studybridge.profile.preferences.v1")||"{}")}catch(e){}
- if(!prefs||typeof prefs!=="object")return;
+ const prefs=readUniversityProfile();
+ st.c="";st.lv="";st.f="";st.lg="";
  let applied=false;
  if(prefs.destination&&prefs.destination!=="multiple"&&P[prefs.destination]){st.c=prefs.destination;applied=true}
  const levelMap={undergraduate:"bachelor",postgraduate:"master"};
@@ -544,9 +559,10 @@ function applySavedStudyProfile(){
   const match=LANGS.find(x=>languageMap[prefs.language].some(y=>x.toLowerCase().includes(y.toLowerCase())));
   if(match){st.lg=match;applied=true}
  }
- if(applied){
-  const note=$("#profileMatchNote");note.hidden=false;note.textContent=t("profileMatchNote");
- }
+ const note=$("#profileMatchNote");
+ note.hidden=!applied;
+ note.textContent=applied?({fr:"Les préférences de ton profil sont appliquées. Les correspondances sont indicatives : plusieurs niveaux, langues et domaines doivent encore être confirmés au niveau du programme.",en:"Your profile preferences are applied. Matches are indicative: several degree levels, languages and fields still need programme-level confirmation.",es:"Se aplican las preferencias de tu perfil. Las coincidencias son orientativas: varios niveles, idiomas y áreas aún deben confirmarse a nivel de programa."}[LG]):"";
+ if(sc)sc.value=st.c;if(c2)c2.value=st.c;if($("#lv"))$("#lv").value=st.lv;if($("#lg"))$("#lg").value=st.lg;
 }
 applySavedStudyProfile();
 applyLang();
