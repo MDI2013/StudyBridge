@@ -547,22 +547,13 @@ function readUniversityProfile(){
 }
 function applySavedStudyProfile(){
  const prefs=readUniversityProfile();
+ // Profile preferences guide card explanations only. Keep search filters open so incomplete catalogue metadata cannot hide universities.
  st.c="";st.lv="";st.f="";st.lg="";
- let applied=false;
- if(prefs.destination&&prefs.destination!=="multiple"&&P[prefs.destination]){st.c=prefs.destination;applied=true}
- const levelMap={undergraduate:"bachelor",postgraduate:"master"};
- if(levelMap[prefs.level]){st.lv=levelMap[prefs.level];applied=true}
- const fieldMap={"Business and management":"Business","Marketing and communications":"Business","Computer science and AI":"Ingénierie","Engineering":"Ingénierie","Health and medicine":"Santé","Law and public policy":"Lettres & SHS","Science and environment":"Sciences","Arts and humanities":"Lettres & SHS","Education":"Lettres & SHS"};
- if(fieldMap[prefs.field]&&FIELDS.includes(fieldMap[prefs.field])){st.f=fieldMap[prefs.field];applied=true}
- const languageMap={English:["Anglais","English"],French:["Français","French"],Spanish:["Espagnol","Spanish"]};
- if(languageMap[prefs.language]){
-  const match=LANGS.find(x=>languageMap[prefs.language].some(y=>x.toLowerCase().includes(y.toLowerCase())));
-  if(match){st.lg=match;applied=true}
- }
+ const applied=Object.keys(prefs).some(k=>prefs[k]&&prefs[k]!=="Other"&&prefs[k]!=="Other / undecided"&&prefs[k]!=="Flexible");
  const note=$("#profileMatchNote");
  note.hidden=!applied;
- note.textContent=applied?({fr:"Les préférences de ton profil sont appliquées. Les correspondances sont indicatives : plusieurs niveaux, langues et domaines doivent encore être confirmés au niveau du programme.",en:"Your profile preferences are applied. Matches are indicative: several degree levels, languages and fields still need programme-level confirmation.",es:"Se aplican las preferencias de tu perfil. Las coincidencias son orientativas: varios niveles, idiomas y áreas aún deben confirmarse a nivel de programa."}[LG]):"";
- if(sc)sc.value=st.c;if(c2)c2.value=st.c;if($("#lv"))$("#lv").value=st.lv;if($("#lg"))$("#lg").value=st.lg;
+ note.textContent=applied?({fr:"Ton profil aide à mettre en évidence les correspondances possibles. Les filtres restent ouverts pour ne pas masquer les établissements dont les informations doivent encore être vérifiées.",en:"Your profile helps highlight possible matches. Search filters stay open so universities with details still awaiting verification are not hidden.",es:"Tu perfil ayuda a destacar posibles coincidencias. Los filtros permanecen abiertos para no ocultar universidades cuyos datos aún deben verificarse."}[LG]):"";
+ if(sc)sc.value="";if(c2)c2.value="";if($("#lv"))$("#lv").value="";if($("#lg"))$("#lg").value="";
 }
 applySavedStudyProfile();
 applyLang();
