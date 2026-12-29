@@ -18,8 +18,8 @@ main{max-width:1080px;margin:34px auto;padding:0 20px}.eyebrow{font-size:.76rem;
 <div class="notice"><b>Privacy note:</b> Tracker entries are saved in this browser only. Do not add passport numbers, passwords, bank details, grades, personal documents or sensitive information. This is not a secure document vault or a cloud account. Anyone with access to this browser profile may be able to view the list.</div>
 <section class="panel"><h2>Add an application</h2><form id="entryForm">
 <div class="grid">
-<div class="field"><label for="title">Programme or scholarship name *</label><input id="title" maxlength="140" required placeholder="e.g. Master of Information"></div>
-<div class="field"><label for="provider">University or provider *</label><input id="provider" maxlength="120" required placeholder="e.g. University of Toronto"></div>
+<div class="field"><label for="title">Programme or scholarship name *</label><input id="title" list="opportunitySuggestions" maxlength="140" required autocomplete="off" placeholder="Start typing a programme or scholarship"><datalist id="opportunitySuggestions"></datalist><small class="meta">Suggestions from the StudyBridge catalogue appear as you type. You can also enter your own.</small></div>
+<div class="field"><label for="provider">University or provider *</label><input id="provider" list="providerSuggestions" maxlength="120" required autocomplete="off" placeholder="Start typing a university or provider"><datalist id="providerSuggestions"></datalist><small class="meta">Choose a suggestion or type any institution or provider.</small></div>
 <div class="field"><label for="kind">Application type</label><select id="kind"><option value="programme">Study programme</option><option value="scholarship">Scholarship</option><option value="other">Other opportunity</option></select></div>
 <div class="field"><label for="deadline">Deadline</label><input id="deadline" type="date"></div>
 <div class="field"><label for="status">Current status</label><select id="status"><option value="researching">Researching</option><option value="preparing">Preparing documents</option><option value="ready">Ready to submit</option><option value="submitted">Submitted</option><option value="interview">Interview / assessment</option><option value="offer">Offer received</option><option value="rejected">Unsuccessful</option><option value="withdrawn">Withdrawn</option></select></div>
@@ -42,6 +42,30 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function load(){try{const raw=JSON.parse(localStorage.getItem(KEY)||"[]");entries=Array.isArray(raw)?raw.filter(x=>x&&typeof x.id==="string"&&typeof x.title==="string"&&typeof x.provider==="string"):[];}catch(e){entries=[];}}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(entries));return true;}catch(e){$("formStatus").textContent="The browser could not save the tracker. Export a backup or remove some entries.";return false;}}
 function resetForm(){editingId=null;$("entryForm").reset();$("saveBtn").textContent="Add to tracker";$("cancelEdit").hidden=true;}
+let catalogue={programmes:[],scholarships:[],universities:[]};
+const optionHTML=values=>[...new Set(values.filter(x=>typeof x==="string"&&x.trim()).map(x=>x.trim()))].sort((a,b)=>a.localeCompare(b)).map(x=>'<option value="'+esc(x)+'"></option>').join("");
+function updateOpportunitySuggestions(){
+ const values=$("kind").value==="scholarship"?catalogue.scholarships:catalogue.programmes;
+ $("opportunitySuggestions").innerHTML=optionHTML(values);
+}
+async function loadCatalogueSuggestions(){
+ try{
+  const paths=["data/programmes.json","data/scholarships.json","data/universities.json"];
+  const responses=await Promise.all(paths.map(url=>fetch(url,{cache:"no-cache"})));
+  if(responses.some(r=>!r.ok))throw new Error("Catalogue unavailable");
+  const [programmes,scholarships,universities]=await Promise.all(responses.map(r=>r.json()));
+  catalogue.programmes=(programmes.programmes||[]).map(x=>x.title);
+  catalogue.scholarships=(scholarships.scholarships||[]).map(x=>x.title);
+  catalogue.universities=(universities.universities||[]).map(x=>x.name);
+  catalogue.scholarshipsProviders=(scholarships.scholarships||[]).map(x=>x.provider);
+  updateOpportunitySuggestions();
+  $("providerSuggestions").innerHTML=optionHTML([...catalogue.universities,...catalogue.scholarshipsProviders]);
+ }catch(e){
+  $("formStatus").textContent="Catalogue suggestions are temporarily unavailable. You can still type any programme and provider name.";
+ }
+}
+$("kind").addEventListener("change",updateOpportunitySuggestions);
+
 function dateState(value){
  if(!value)return null;
  const parts=value.split("-").map(Number);if(parts.length!==3||parts.some(n=>!Number.isFinite(n)))return null;
@@ -101,6 +125,6 @@ $("importFile").addEventListener("change",async ev=>{
  }catch(e){$("formStatus").textContent="That file is not a valid StudyBridge tracker backup, or the browser could not save it.";}finally{$("importFile").value="";}
 });
 $("clearAll").addEventListener("click",()=>{if(confirm("Delete every application tracker entry from this browser? This cannot be undone unless you exported a backup.")){entries=[];persist();resetForm();render();$("formStatus").textContent="All tracker entries cleared."; }});
-load();render();
+load();render();loadCatalogueSuggestions();
 </script><script src="assets/site.js?v=7c5da02f" defer></script>
 </body></html>
