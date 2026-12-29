@@ -193,9 +193,9 @@ function setupLanguage(){
    const nav=document.querySelector("header nav");
    if(nav){
     const labels={
-     en:["Home","Universities","Programmes","Country guide","Scholarships","My shortlist","My checklist","My profile","Application tracker"],
-     fr:["Accueil","Universités","Programmes","Guide pays","Bourses","Ma sélection","Ma liste de contrôle","Mon profil","Suivi des candidatures"],
-     es:["Inicio","Universidades","Programas","Guía de países","Becas","Mi selección","Mi lista de tareas","Mi perfil","Seguimiento de solicitudes"]
+     en:["Home","Universities","Programmes","Student Visa & Countries","Scholarships","My Selection","My Checklist","My Profile","Application Tracker"],
+     fr:["Accueil","Universités","Programmes","Visas étudiants & pays","Bourses","Ma sélection","Ma liste de contrôle","Mon profil","Suivi des candidatures"],
+     es:["Inicio","Universidades","Programas","Visados de estudiante y países","Becas","Mi selección","Mi lista de tareas","Mi perfil","Seguimiento de solicitudes"]
     };
     nav.querySelectorAll("a").forEach((link,index)=>{const label=labels[lang]?.[index];if(label)link.textContent=label;});
     nav.setAttribute("aria-label",lang==="fr"?"Navigation principale":lang==="es"?"Navegación principal":"Main navigation");
