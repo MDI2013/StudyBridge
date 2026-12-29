@@ -8,7 +8,7 @@ header{background:white;border-bottom:1px solid var(--line);padding:15px max(20p
 main{max-width:1080px;margin:34px auto;padding:0 20px}.eyebrow{font-size:.76rem;letter-spacing:.08em;text-transform:uppercase;color:var(--brand);font-weight:750}h1{font-size:clamp(2rem,5vw,3rem);line-height:1.1;margin:.3rem 0 .8rem}.muted{color:var(--muted);font-size:.9rem}
 .panel{background:white;border:1px solid var(--line);border-radius:16px;padding:21px;margin:22px 0}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.field{display:flex;flex-direction:column;gap:6px}.field label{font-weight:650;font-size:.9rem}input,select,textarea{width:100%;font:inherit;padding:10px 12px;border:1px solid #cbd5e1;border-radius:9px;background:white;color:var(--ink)}textarea{min-height:80px;resize:vertical}
 .actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:15px}button{border:0;border-radius:9px;background:var(--brand);color:white;padding:10px 15px;font:inherit;font-weight:700;cursor:pointer}button.secondary{background:#e9eef6;color:var(--ink)}button.danger{background:#fff0f0;color:#9b2222}
-.notice{background:#fff8e8;border:1px solid #f1d79a;border-radius:12px;padding:13px 15px;font-size:.9rem}.list{display:grid;gap:12px}.item{background:white;border:1px solid var(--line);border-radius:13px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:10px}.item h3{margin:0 0 4px}.tag{display:inline-block;padding:3px 8px;border-radius:999px;background:#edf3fb;color:#244b82;font-size:.78rem;font-weight:700}.tag.submitted{background:#e8f6ef;color:#17643f}.tag.rejected{background:#fff0f0;color:#9b2222}.meta{color:var(--muted);font-size:.88rem}.itemActions{display:flex;gap:8px;flex-wrap:wrap;align-items:start}.itemActions button{font-size:.83rem;padding:7px 10px}.empty{padding:25px;border:1px dashed #cbd5e1;border-radius:12px;color:var(--muted);text-align:center}footer{border-top:1px solid var(--line);margin:30px 0;padding:18px 0;color:var(--muted);font-size:.85rem}
+.notice{background:#fff8e8;border:1px solid #f1d79a;border-radius:12px;padding:13px 15px;font-size:.9rem}.list{display:grid;gap:12px}.item{background:white;border:1px solid var(--line);border-radius:13px;padding:16px;display:grid;grid-template-columns:1fr auto;gap:10px}.item h3{margin:0 0 4px}.tag{display:inline-block;padding:3px 8px;border-radius:999px;background:#edf3fb;color:#244b82;font-size:.78rem;font-weight:700}.tag.submitted{background:#e8f6ef;color:#17643f}.tag.rejected{background:#fff0f0;color:#9b2222}.tag.overdue{background:#fff0f0;color:#9b2222}.tag.soon{background:#fff6df;color:#805600}.tag.today{background:#e8f6ef;color:#17643f}.meta{color:var(--muted);font-size:.88rem}.date-alerts{display:flex;gap:7px;flex-wrap:wrap;margin:8px 0}.date-alerts .tag{font-size:.75rem}.itemActions{display:flex;gap:8px;flex-wrap:wrap;align-items:start}.itemActions button{font-size:.83rem;padding:7px 10px}.empty{padding:25px;border:1px dashed #cbd5e1;border-radius:12px;color:var(--muted);text-align:center}footer{border-top:1px solid var(--line);margin:30px 0;padding:18px 0;color:var(--muted);font-size:.85rem}
 @media(max-width:650px){.grid{grid-template-columns:1fr}.item{grid-template-columns:1fr}}
 </style>
 <link rel="stylesheet" href="assets/site.css"></head><body>
@@ -42,14 +42,27 @@ const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&
 function load(){try{const raw=JSON.parse(localStorage.getItem(KEY)||"[]");entries=Array.isArray(raw)?raw.filter(x=>x&&typeof x.id==="string"&&typeof x.title==="string"&&typeof x.provider==="string"):[];}catch(e){entries=[];}}
 function persist(){try{localStorage.setItem(KEY,JSON.stringify(entries));return true;}catch(e){$("formStatus").textContent="The browser could not save the tracker. Export a backup or remove some entries.";return false;}}
 function resetForm(){editingId=null;$("entryForm").reset();$("saveBtn").textContent="Add to tracker";$("cancelEdit").hidden=true;}
+function dateState(value){
+ if(!value)return null;
+ const parts=value.split("-").map(Number);if(parts.length!==3||parts.some(n=>!Number.isFinite(n)))return null;
+ const target=Date.UTC(parts[0],parts[1]-1,parts[2]);
+ const now=new Date(),today=Date.UTC(now.getFullYear(),now.getMonth(),now.getDate());
+ const days=Math.round((target-today)/86400000);
+ return {days,label:days<0?"Overdue":days===0?"Due today":days<=14?"Due in "+days+" day"+(days===1?"":"s"):""};
+}
 function render(){
  entries.sort((a,b)=>(a.deadline||"9999-99-99").localeCompare(b.deadline||"9999-99-99"));
  $("count").textContent=entries.length+" entr"+(entries.length===1?"y":"ies");
  if(!entries.length){$("entries").innerHTML='<div class="empty">No applications saved yet. Add your first opportunity above.</div>';return;}
  $("entries").innerHTML=entries.map(e=>{
   const tag=e.status==="submitted"||e.status==="offer"?"submitted":e.status==="rejected"||e.status==="withdrawn"?"rejected":"";
+  const active=!["submitted","offer","rejected","withdrawn"].includes(e.status);
+  const deadline=dateState(e.deadline),nextAction=dateState(e.nextDate);
+  const alerts=[];
+  if(active&&deadline&&(deadline.days<=14)){const cls=deadline.days<0?"overdue":deadline.days===0?"today":"soon";alerts.push('<span class="tag '+cls+'">Application deadline: '+esc(deadline.label)+'</span>');}
+  if(active&&nextAction&&(nextAction.days<=7)){const cls=nextAction.days<0?"overdue":nextAction.days===0?"today":"soon";alerts.push('<span class="tag '+cls+'">Next action: '+esc(nextAction.label)+'</span>');}
   const url=e.url&&/^https:\/\//i.test(e.url)?'<a href="'+esc(e.url)+'" target="_blank" rel="noopener noreferrer">Official link ↗</a>':"";
-  return '<article class="item"><div><h3>'+esc(e.title)+'</h3><div class="meta">'+esc(e.provider)+' · '+esc(e.kind==="scholarship"?"Scholarship":e.kind==="programme"?"Programme":"Other")+'</div><p><span class="tag '+tag+'">'+esc(labels[e.status]||"Researching")+'</span></p><div class="meta">Deadline: '+esc(e.deadline||"Not set")+' · Next action: '+esc(e.nextDate||"Not set")+'</div>'+(e.next?'<p>'+esc(e.next)+'</p>':"")+(url?'<p>'+url+'</p>':"")+'</div><div class="itemActions"><button class="secondary" data-edit="'+esc(e.id)+'">Edit</button><button class="danger" data-delete="'+esc(e.id)+'">Delete</button></div></article>';
+  return '<article class="item"><div><h3>'+esc(e.title)+'</h3><div class="meta">'+esc(e.provider)+' · '+esc(e.kind==="scholarship"?"Scholarship":e.kind==="programme"?"Programme":"Other")+'</div><p><span class="tag '+tag+'">'+esc(labels[e.status]||"Researching")+'</span></p>'+(alerts.length?'<div class="date-alerts">'+alerts.join("")+'</div>':"")+'<div class="meta">Deadline: '+esc(e.deadline||"Not set")+' · Next action: '+esc(e.nextDate||"Not set")+'</div>'+(e.next?'<p>'+esc(e.next)+'</p>':"")+(url?'<p>'+url+'</p>':"")+'</div><div class="itemActions"><button class="secondary" data-edit="'+esc(e.id)+'">Edit</button><button class="danger" data-delete="'+esc(e.id)+'">Delete</button></div></article>';
  }).join("");
 }
 function fillForm(e){editingId=e.id;["title","provider","kind","deadline","status","nextDate","next","url"].forEach(k=>$(k).value=e[k]||"");$("saveBtn").textContent="Save changes";$("cancelEdit").hidden=false;window.scrollTo({top:0,behavior:"smooth"});}
@@ -69,14 +82,23 @@ $("entries").addEventListener("click",ev=>{
 });
 $("export").addEventListener("click",()=>{
  const blob=new Blob([JSON.stringify({schema_version:1,exported_at:new Date().toISOString(),entries},null,2)],{type:"application/json"});
- const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="studybridge-application-tracker-backup.json";a.click();URL.revokeObjectURL(url);
+ const url=URL.createObjectURL(blob),a=document.createElement("a");a.href=url;a.download="studybridge-application-tracker-backup.json";document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);
 });
 $("importBtn").addEventListener("click",()=>$("importFile").click());
 $("importFile").addEventListener("change",async ev=>{
  const file=ev.target.files[0];if(!file)return;
- try{const data=JSON.parse(await file.text());if(!Array.isArray(data.entries)||data.entries.some(x=>!x||typeof x.title!=="string"||typeof x.provider!=="string"||typeof x.id!=="string"))throw new Error("Invalid backup");
-  const map=new Map(entries.map(x=>[x.id,x]));data.entries.forEach(x=>map.set(x.id,x));entries=[...map.values()];persist();render();$("formStatus").textContent="Backup imported. Existing entries with matching IDs were updated.";
- }catch(e){$("formStatus").textContent="That file is not a valid StudyBridge tracker backup.";}finally{$("importFile").value="";}
+ try{
+  const data=JSON.parse(await file.text());
+  const allowedStatus=["researching","preparing","ready","submitted","interview","offer","rejected","withdrawn"];
+  const allowedKind=["programme","scholarship","other"];
+  if(!data||data.schema_version!==1||!Array.isArray(data.entries)||data.entries.length>1000)throw new Error("Invalid backup");
+  const valid=data.entries.every(x=>x&&typeof x.id==="string"&&x.id.length<=100&&typeof x.title==="string"&&x.title.trim()&&x.title.length<=140&&typeof x.provider==="string"&&x.provider.trim()&&x.provider.length<=120&&allowedStatus.includes(x.status)&&allowedKind.includes(x.kind)&&["deadline","nextDate","next","url"].every(k=>x[k]===undefined||typeof x[k]==="string")&&(!x.url||/^https:\/\//i.test(x.url)));
+  if(!valid)throw new Error("Invalid backup");
+  const map=new Map(entries.map(x=>[x.id,x]));data.entries.forEach(x=>map.set(x.id,x));
+  const previous=entries;entries=[...map.values()];
+  if(!persist()){entries=previous;throw new Error("Save failed");}
+  render();$("formStatus").textContent="Backup imported. Existing entries with matching IDs were updated.";
+ }catch(e){$("formStatus").textContent="That file is not a valid StudyBridge tracker backup, or the browser could not save it.";}finally{$("importFile").value="";}
 });
 $("clearAll").addEventListener("click",()=>{if(confirm("Delete every application tracker entry from this browser? This cannot be undone unless you exported a backup.")){entries=[];persist();resetForm();render();$("formStatus").textContent="All tracker entries cleared."; }});
 load();render();
