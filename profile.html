@@ -77,7 +77,8 @@ function updateSummary(p={}){
 function readPreferences(){const p={};preferenceKeys.forEach(k=>p[k]=$(k).value);return p;}
 function load(){try{const p=JSON.parse(localStorage.getItem(KEY)||"{}");preferenceKeys.forEach(k=>{if(p[k]!==undefined)$(k).value=p[k]});updateSummary(p);}catch(e){$("status").textContent="Saved preferences could not be loaded in this browser.";updateSummary({});}}
 $("profileForm").addEventListener("submit",e=>{e.preventDefault();const p=readPreferences();try{localStorage.setItem(KEY,JSON.stringify(p));updateSummary(p);$("status").textContent="Your study preferences have been saved on this browser and are ready to guide discovery.";}catch(e){$("status").textContent="Your browser could not save these preferences. You can still use the discovery pages."; }});
-$("reset").addEventListener("click",()=>{try{localStorage.removeItem(KEY)}catch(e){}$("profileForm").reset();updateSummary({});$("status").textContent="Saved preferences cleared from this browser."});
+$("reset").addEventListener("click",()=>{try{localStorage.removeItem(KEY)}catch(e){}$("profileForm").reset();preferenceKeys.forEach(k=>{$(k).value="";});updateSummary(readPreferences());$("status").textContent="Saved preferences cleared from this browser.";});
+$("profileForm").addEventListener("reset",()=>{setTimeout(()=>updateSummary(readPreferences()),0);});
 load();
 </script><script src="assets/site.js?v=7c5da02f" defer></script>
 </body></html>
