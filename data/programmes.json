@@ -685,6 +685,339 @@
       "last_verified": "2026-12-29",
       "verification_status": "official_source_checked",
       "notes": "UC Berkeley Haas confirms the four-year Spieker Undergraduate Business Program and BS in Business Administration. Admission route and current application dates should be confirmed directly with the university."
+    },
+    {
+      "id": "sb-prog-utsc-mib-2027",
+      "title": "Management and International Business (Co-op)",
+      "qualification": "Bachelor of Business Administration (BBA)",
+      "degree_level": "undergraduate",
+      "duration": "4 years",
+      "ects": null,
+      "study_fields": [
+        "Business and management",
+        "International business",
+        "Accounting",
+        "Human resources",
+        "Economics",
+        "Cross-cultural communication"
+      ],
+      "delivery_countries": [
+        "CA"
+      ],
+      "partner_institutions": [
+        "University of Toronto Scarborough"
+      ],
+      "partner_institution_ids": [
+        "sb-006"
+      ],
+      "teaching_language": null,
+      "intake": "Fall 2027",
+      "application_status": "unknown",
+      "application_deadline": null,
+      "application_notes": "Official programme page confirms Fall 2027 start, four-year BBA and co-op. Applicant-specific requirements and deadlines should be confirmed on the official admissions page.",
+      "tuition_amount": null,
+      "tuition_currency": "CAD",
+      "funding_notes": "Check University of Toronto's official fees and financial aid information for the applicant's citizenship and programme.",
+      "official_programme_url": "https://utsc.utoronto.ca/admissions/programs/management-international-business-co-op",
+      "official_admissions_url": "https://utsc.utoronto.ca/admissions/programs/management-international-business-co-op",
+      "official_source_url": "https://utsc.utoronto.ca/admissions/programs/management-international-business-co-op",
+      "last_verified": "2026-12-29",
+      "verification_status": "official_source_checked",
+      "notes": "University of Toronto Scarborough BBA with co-op; official page describes study and work terms abroad. International admission requirements and current closing dates must be checked separately."
+    },
+    {
+      "id": "sb-prog-utsc-accounting-2027",
+      "title": "Management and Accounting",
+      "qualification": "Bachelor of Business Administration (BBA)",
+      "degree_level": "undergraduate",
+      "duration": "4 years",
+      "ects": null,
+      "study_fields": [
+        "Business and management",
+        "Accounting",
+        "Finance",
+        "Taxation",
+        "Auditing"
+      ],
+      "delivery_countries": [
+        "CA"
+      ],
+      "partner_institutions": [
+        "University of Toronto Scarborough"
+      ],
+      "partner_institution_ids": [
+        "sb-006"
+      ],
+      "teaching_language": null,
+      "intake": "Fall 2027",
+      "application_status": "unknown",
+      "application_deadline": null,
+      "application_notes": "Official programme page confirms Fall 2027 start, four-year BBA and co-op. Review current admissions requirements and deadlines directly with the university.",
+      "tuition_amount": null,
+      "tuition_currency": "CAD",
+      "funding_notes": "Check University of Toronto's official fees and financial aid information for the applicant's citizenship and programme.",
+      "official_programme_url": "https://utsc.utoronto.ca/admissions/programs/management-accounting",
+      "official_admissions_url": "https://utsc.utoronto.ca/admissions/programs/management-accounting",
+      "official_source_url": "https://utsc.utoronto.ca/admissions/programs/management-accounting",
+      "last_verified": "2026-12-29",
+      "verification_status": "official_source_checked",
+      "notes": "UTSC programme page identifies CPA Canada accreditation and direct entry to the CPA Professional Education Program (PEP). Verify current conditions with the university."
+    },
+    {
+      "id": "sb-prog-york-bba-2027",
+      "title": "Business Administration (BBA)",
+      "qualification": "Bachelor of Business Administration (BBA)",
+      "degree_level": "undergraduate",
+      "duration": "4 years",
+      "ects": null,
+      "study_fields": [
+        "Business and management",
+        "Accounting",
+        "Finance",
+        "Marketing",
+        "Entrepreneurship",
+        "Strategy"
+      ],
+      "delivery_countries": [
+        "CA"
+      ],
+      "partner_institutions": [
+        "York University – Schulich School of Business"
+      ],
+      "partner_institution_ids": [],
+      "teaching_language": null,
+      "intake": "Fall 2027",
+      "application_status": "unknown",
+      "application_deadline": null,
+      "application_notes": "Official programme page confirms a four-year full-time BBA and Fall entry. Supplementary application and deadline requirements vary by applicant curriculum; consult the official page.",
+      "tuition_amount": null,
+      "tuition_currency": "CAD",
+      "funding_notes": "Scholarship and tuition details depend on applicant status; use York University's official financial information.",
+      "official_programme_url": "https://futurestudents.yorku.ca/program/business-administration",
+      "official_admissions_url": "https://futurestudents.yorku.ca/program/business-administration",
+      "official_source_url": "https://futurestudents.yorku.ca/program/business-administration",
+      "last_verified": "2026-12-29",
+      "verification_status": "official_source_checked",
+      "notes": "Schulich BBA. Admission is competitive and includes a supplementary application. International curriculum requirements differ; check the current applicant-specific guidance."
+    },
+    {
+      "id": "sb-prog-tmu-business-management-2027",
+      "title": "Business Management",
+      "qualification": "Bachelor of Commerce (Honours)",
+      "degree_level": "undergraduate",
+      "duration": "4 years; five-year co-op option",
+      "ects": null,
+      "study_fields": [
+        "Business and management",
+        "Marketing",
+        "Entrepreneurship",
+        "Global management",
+        "Human resources",
+        "Real estate",
+        "Tourism and hospitality"
+      ],
+      "delivery_countries": [
+        "CA"
+      ],
+      "partner_institutions": [
+        "Toronto Metropolitan University"
+      ],
+      "partner_institution_ids": [],
+      "teaching_language": null,
+      "intake": null,
+      "application_status": "unknown",
+      "application_deadline": null,
+      "application_notes": "Official programme page confirms the BComm (Hons), four-year format and five-year co-op option. Availability and international application deadlines vary by intake; confirm directly.",
+      "tuition_amount": null,
+      "tuition_currency": "CAD",
+      "funding_notes": "Review Toronto Metropolitan University's official tuition and scholarship pages for international applicants.",
+      "official_programme_url": "https://www.torontomu.ca/programs/undergraduate/business-management/",
+      "official_admissions_url": "https://www.torontomu.ca/tedrogersschool/future-students/undergraduate-admissions/",
+      "official_source_url": "https://www.torontomu.ca/programs/undergraduate/business-management/",
+      "last_verified": "2026-12-29",
+      "verification_status": "official_source_checked",
+      "notes": "Ted Rogers School of Management. Students begin with a common business foundation and select from available majors. Some majors may have separate launch dates."
+    },
+    {
+      "id": "sb-prog-tmu-accounting-finance-2027",
+      "title": "Accounting and Finance",
+      "qualification": "Bachelor of Commerce (Honours)",
+      "degree_level": "undergraduate",
+      "duration": "4 years; five-year co-op option",
+      "ects": null,
+      "study_fields": [
+        "Accounting",
+        "Finance",
+        "Business and management",
+        "Financial analysis"
+      ],
+      "delivery_countries": [
+        "CA"
+      ],
+      "partner_institutions": [
+        "Toronto Metropolitan University"
+      ],
+      "partner_institution_ids": [],
+      "teaching_language": null,
+      "intake": null,
+      "application_status": "unknown",
+      "application_deadline": null,
+      "application_notes": "Official programme page confirms the BComm (Hons), four-year format and five-year co-op option. Confirm current international admissions availability and deadlines.",
+      "tuition_amount": null,
+      "tuition_currency": "CAD",
+      "funding_notes": "Review Toronto Metropolitan University's official tuition and scholarship pages for international applicants.",
+      "official_programme_url": "https://www.torontomu.ca/programs/undergraduate/accounting-finance/",
+      "official_admissions_url": "https://www.torontomu.ca/tedrogersschool/future-students/undergraduate-admissions/",
+      "official_source_url": "https://www.torontomu.ca/programs/undergraduate/accounting-finance/",
+      "last_verified": "2026-12-29",
+      "verification_status": "official_source_checked",
+      "notes": "Ted Rogers School's School of Accounting and Finance. Students choose an accounting or finance major after the shared initial curriculum."
+    },
+    {
+      "id": "sb-prog-laurier-bba-2027",
+      "title": "Business Administration (BBA)",
+      "qualification": "Bachelor of Business Administration (BBA)",
+      "degree_level": "undergraduate",
+      "duration": "4 years",
+      "ects": null,
+      "study_fields": [
+        "Business and management",
+        "Accounting",
+        "Finance",
+        "Marketing",
+        "Entrepreneurship",
+        "Human resources",
+        "Supply chain management"
+      ],
+      "delivery_countries": [
+        "CA"
+      ],
+      "partner_institutions": [
+        "Wilfrid Laurier University – Lazaridis School of Business and Economics"
+      ],
+      "partner_institution_ids": [],
+      "teaching_language": null,
+      "intake": "September (Fall)",
+      "application_status": "unknown",
+      "application_deadline": null,
+      "application_notes": "Official programme page confirms full-time four-year delivery and September start. International curriculum-specific requirements should be checked on Laurier's admissions pages.",
+      "tuition_amount": null,
+      "tuition_currency": "CAD",
+      "funding_notes": "Check Laurier's official tuition estimator and international student scholarships.",
+      "official_programme_url": "https://www.wlu.ca/programs/business-and-economics/undergraduate/business-administration-bba/",
+      "official_admissions_url": "https://www.wlu.ca/programs/business-and-economics/undergraduate/business-administration-bba/",
+      "official_source_url": "https://www.wlu.ca/programs/business-and-economics/undergraduate/business-administration-bba/",
+      "last_verified": "2026-12-29",
+      "verification_status": "official_source_checked",
+      "notes": "Lazaridis School of Business and Economics; Waterloo campus; co-op option. International requirements vary by curriculum."
+    },
+    {
+      "id": "sb-prog-mcmaster-commerce-2027",
+      "title": "Commerce",
+      "qualification": "Bachelor of Commerce",
+      "degree_level": "undergraduate",
+      "duration": "Not stated in reviewed programme source",
+      "ects": null,
+      "study_fields": [
+        "Business and management",
+        "Accounting",
+        "Finance",
+        "Marketing",
+        "Economics"
+      ],
+      "delivery_countries": [
+        "CA"
+      ],
+      "partner_institutions": [
+        "McMaster University – DeGroote School of Business"
+      ],
+      "partner_institution_ids": [],
+      "teaching_language": null,
+      "intake": "Fall 2027",
+      "application_status": "unknown",
+      "application_deadline": null,
+      "application_notes": "Official DeGroote page lists Fall 2027 application deadlines and supplemental application dates. Check the page for the applicant category and any changes before applying.",
+      "tuition_amount": null,
+      "tuition_currency": "CAD",
+      "funding_notes": "Check McMaster's official tuition, awards and financial aid pages for international applicants.",
+      "official_programme_url": "https://ug.degroote.mcmaster.ca/apply/",
+      "official_admissions_url": "https://ug.degroote.mcmaster.ca/apply/",
+      "official_source_url": "https://ug.degroote.mcmaster.ca/apply/",
+      "last_verified": "2026-12-29",
+      "verification_status": "official_source_checked",
+      "notes": "Commerce programme at DeGroote. The official page distinguishes standard Commerce from the Integrated Business and Humanities programme; this record covers Commerce only."
+    },
+    {
+      "id": "sb-prog-baruch-international-business-2027",
+      "title": "International Business",
+      "qualification": "Bachelor of Business Administration (BBA) major",
+      "degree_level": "undergraduate",
+      "duration": "Major completed over four on-campus semesters plus a semester abroad; overall degree length depends on entry route",
+      "ects": null,
+      "study_fields": [
+        "Business and management",
+        "International business",
+        "Finance",
+        "Marketing",
+        "Global trade"
+      ],
+      "delivery_countries": [
+        "US"
+      ],
+      "partner_institutions": [
+        "Baruch College – Zicklin School of Business"
+      ],
+      "partner_institution_ids": [],
+      "teaching_language": null,
+      "intake": null,
+      "application_status": "unknown",
+      "application_deadline": null,
+      "application_notes": "The International Business major is selective and requires admission to Zicklin plus a separate application. Students need a 3.0 GPA and foreign-language proficiency; verify current cycle dates with the school.",
+      "tuition_amount": null,
+      "tuition_currency": "USD",
+      "funding_notes": "Tuition and aid depend on residency and student status; consult Baruch's official financial aid and tuition pages.",
+      "official_programme_url": "https://zicklin.baruch.cuny.edu/academic-programs/undergraduate/majors/international-business/",
+      "official_admissions_url": "https://zicklin.baruch.cuny.edu/academic-programs/undergraduate/majors/international-business/",
+      "official_source_url": "https://zicklin.baruch.cuny.edu/academic-programs/undergraduate/majors/international-business/",
+      "last_verified": "2026-12-29",
+      "verification_status": "official_source_checked",
+      "notes": "This is a selective major within the BBA pathway, not direct admission to the major as a first-year applicant. Students must first meet Zicklin entry requirements."
+    },
+    {
+      "id": "sb-prog-temple-international-business-2027",
+      "title": "International Business",
+      "qualification": "Bachelor of Business Administration (BBA) major",
+      "degree_level": "undergraduate",
+      "duration": "Not stated in reviewed programme source",
+      "ects": null,
+      "study_fields": [
+        "Business and management",
+        "International business",
+        "Global marketing",
+        "International trade",
+        "Finance"
+      ],
+      "delivery_countries": [
+        "US"
+      ],
+      "partner_institutions": [
+        "Temple University – Fox School of Business"
+      ],
+      "partner_institution_ids": [],
+      "teaching_language": null,
+      "intake": null,
+      "application_status": "unknown",
+      "application_deadline": null,
+      "application_notes": "The official degree page confirms a 124-credit BBA major. Confirm current international admission route, degree plan and application dates directly with Temple.",
+      "tuition_amount": null,
+      "tuition_currency": "USD",
+      "funding_notes": "Check Temple's official international student tuition and scholarship information.",
+      "official_programme_url": "https://www.temple.edu/academics/degree-programs/international-business-major-bu-ib-bba",
+      "official_admissions_url": "https://www.temple.edu/admissions",
+      "official_source_url": "https://www.temple.edu/academics/degree-programs/international-business-major-bu-ib-bba",
+      "last_verified": "2026-12-29",
+      "verification_status": "official_source_checked",
+      "notes": "Fox School of Business programme page confirms the BBA International Business major and 124-credit programme. Do not infer current admission status or deadlines from the degree page."
     }
   ]
 }
