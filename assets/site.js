@@ -168,19 +168,28 @@ function applyLanguage(root=document){
   if(header){
    // The homepage already owns #ll and its own language UI. Reuse it instead of
    // injecting a second selector that can drift out of sync with the homepage.
-   let select=header.querySelector("#ll");
+   // Reuse each page's existing header language control. Never reload the page:
+   // update the shared language preference and translate the current DOM in place.
+   let select=header.querySelector("#ll, #language, #sb-language-picker select");
    if(!select){
     let picker=header.querySelector("#sb-language-picker");
-    if(!picker){picker=document.createElement("label");picker.id="sb-language-picker";picker.className="sb-language-picker";picker.innerHTML='<span class="sb-language-label">Language</span><select aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select>';header.appendChild(picker);select=picker.querySelector("select");select.addEventListener("change",e=>{try{localStorage.setItem(LANG_KEY,e.target.value)}catch(err){}location.reload();});}
-    else select=picker.querySelector("select");
+    if(!picker){
+     picker=document.createElement("label");picker.id="sb-language-picker";picker.className="sb-language-picker";
+     picker.innerHTML='<span class="sb-language-label">Language</span><select aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select>';
+     header.appendChild(picker);
+    }
+    select=picker.querySelector("select");
    }
-   if(select&&!select.dataset.sbLanguageReload){
-    select.dataset.sbLanguageReload="true";
+   if(select&&!select.dataset.sbLanguageLive){
+    select.dataset.sbLanguageLive="true";
     select.addEventListener("change",e=>{
      const next=e.target.value;
      if(!UI[next])return;
      try{localStorage.setItem(LANG_KEY,next)}catch(err){}
-     location.reload();
+     document.documentElement.lang=next;
+     applyLanguage(document);
+     const event=new CustomEvent("studybridge:language-change",{detail:{language:next}});
+     document.dispatchEvent(event);
     });
    }
    select.value=lang;
@@ -211,6 +220,7 @@ function setupLanguage(){
     nav.querySelectorAll("a").forEach((link,index)=>{const label=labels[lang]?.[index];if(label)link.textContent=label;});
     nav.setAttribute("aria-label",lang==="fr"?"Navigation principale":lang==="es"?"Navegación principal":"Main navigation");
    }
+   applyLanguage(document);
    const toggle=document.querySelector("header .sb-menu-toggle");
    if(toggle){const open=toggle.getAttribute("aria-expanded")==="true";toggle.setAttribute("aria-label",lang==="fr"?(open?"Fermer le menu de navigation":"Ouvrir le menu de navigation"):lang==="es"?(open?"Cerrar menú de navegación":"Abrir menú de navegación"):(open?"Close navigation menu":"Open navigation menu"));}
    const header=document.querySelector("header");
