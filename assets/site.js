@@ -230,9 +230,9 @@ function setupLanguage(){
    const nav=document.querySelector("header nav");
    if(nav){
     const labels={
-     en:["Home","Universities","Programmes","Student Visa & Countries","Scholarships","My Selection","My Checklist","My Profile","Application Tracker"],
-     fr:["Accueil","Universités","Programmes","Visas étudiants & pays","Bourses","Ma sélection","Ma liste de contrôle","Mon profil","Suivi des candidatures"],
-     es:["Inicio","Universidades","Programas","Visados de estudiante y países","Becas","Mi selección","Mi lista de tareas","Mi perfil","Seguimiento de solicitudes"]
+     en:["Home","Universities","Programmes","Student Visa & Countries","Application Centre","Scholarships","My Selection","My Checklist","My Profile","Application Tracker"],
+     fr:["Accueil","Universités","Programmes","Visas étudiants & pays","Centre de candidature","Bourses","Ma sélection","Ma liste de contrôle","Mon profil","Suivi des candidatures"],
+     es:["Inicio","Universidades","Programas","Visados de estudiante y países","Centro de solicitudes","Becas","Mi selección","Mi lista de tareas","Mi perfil","Seguimiento de solicitudes"]
     };
     nav.querySelectorAll("a").forEach((link,index)=>{const label=labels[lang]?.[index];if(label)link.textContent=label;});
     nav.setAttribute("aria-label",lang==="fr"?"Navigation principale":lang==="es"?"Navegación principal":"Main navigation");
@@ -259,6 +259,7 @@ function setupNav(){
   ["Universities","index.html?view=unis","unis",page==="index.html"&&view==="unis"],
   ["Programmes","programmes.html","programmes",page==="programmes.html"],
   ["Student Visa & Countries","country-guides.html","countries",page==="country-guides.html"],
+  ["Application Centre","application-centre.html","application-centre",page==="application-centre.html"],
   ["Scholarships","scholarships.html","scholarships",page==="scholarships.html"],
   ["My shortlist","index.html?view=fav","fav",page==="index.html"&&view==="fav"],
   ["My checklist","index.html?view=plan","plan",page==="index.html"&&view==="plan"],
