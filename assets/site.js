@@ -153,12 +153,29 @@ function translateText(value,lang){
  const country=trimmed.match(/^(.+?)\s+\(([A-Z]{2})\)$/);if(country&&typeof Intl!=="undefined"&&Intl.DisplayNames){try{const name=new Intl.DisplayNames([lang],{type:"region"}).of(country[2]);return value.replace(trimmed,country[2]==="CD"&&lang==="fr"?"République démocratique du Congo (CD)":country[2]==="CD"&&lang==="es"?"República Democrática del Congo (CD)":name+" ("+country[2]+")");}catch(e){}}
  return value;
 }
+// Keep the original source copy for each live DOM node. Translations must
+// always be derived from the same source, not from the previously selected language.
+const sbOriginalText=new WeakMap();
+const sbOriginalAttrs=new WeakMap();
 function translateNode(node,lang){
- if(node.nodeType===Node.TEXT_NODE){const next=translateText(node.nodeValue,lang);if(next!==node.nodeValue)node.nodeValue=next;return;}
+ if(node.nodeType===Node.TEXT_NODE){
+  if(!sbOriginalText.has(node))sbOriginalText.set(node,node.nodeValue);
+  const source=sbOriginalText.get(node),next=translateText(source,lang);
+  if(next!==node.nodeValue)node.nodeValue=next;
+  return;
+ }
  if(node.nodeType!==Node.ELEMENT_NODE)return;
  const attrs=["placeholder","title","aria-label"];
- attrs.forEach(a=>{if(node.hasAttribute(a)){const v=node.getAttribute(a),next=translateText(v,lang);if(v!==next)node.setAttribute(a,next);}});
- if(node.tagName==="OPTION"){const v=node.textContent,next=translateText(v,lang);if(v!==next)node.textContent=next;}
+ attrs.forEach(a=>{
+  if(!node.hasAttribute(a))return;
+  let saved=sbOriginalAttrs.get(node);
+  if(!saved){saved={};sbOriginalAttrs.set(node,saved);}
+  if(!(a in saved))saved[a]=node.getAttribute(a);
+  const next=translateText(saved[a],lang);
+  if(next!==node.getAttribute(a))node.setAttribute(a,next);
+ });
+ // Native language selector labels must remain English / Français / Español.
+ if(node.tagName==="OPTION"&&(node.closest("#ll, #language, #sb-language-picker")))return;
  node.childNodes.forEach(child=>translateNode(child,lang));
 }
 function applyLanguage(root=document){
