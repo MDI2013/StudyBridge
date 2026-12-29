@@ -174,11 +174,22 @@ function applyLanguage(root=document){
     if(!picker){picker=document.createElement("label");picker.id="sb-language-picker";picker.className="sb-language-picker";picker.innerHTML='<span class="sb-language-label">Language</span><select aria-label="Language"><option value="en">English</option><option value="fr">Français</option><option value="es">Español</option></select>';header.appendChild(picker);select=picker.querySelector("select");select.addEventListener("change",e=>{try{localStorage.setItem(LANG_KEY,e.target.value)}catch(err){}location.reload();});}
     else select=picker.querySelector("select");
    }
+   if(select&&!select.dataset.sbLanguageReload){
+    select.dataset.sbLanguageReload="true";
+    select.addEventListener("change",e=>{
+     const next=e.target.value;
+     if(!UI[next])return;
+     try{localStorage.setItem(LANG_KEY,next)}catch(err){}
+     location.reload();
+    });
+   }
    select.value=lang;
   }
  }
  const skip=new Set(["SCRIPT","STYLE","NOSCRIPT","TEXTAREA"]);
  if(root.nodeType===Node.ELEMENT_NODE&&skip.has(root.tagName))return;
+ // Preserve native language names in language selectors; they are labels, not page copy.
+ if(root.nodeType===Node.ELEMENT_NODE&&root.tagName==="SELECT"&&(root.id==="ll"||root.id==="language"||root.closest("#sb-language-picker")))return;
  if(root===document){document.body.childNodes.forEach(n=>translateNode(n,lang));}
  else translateNode(root,lang);
 }
